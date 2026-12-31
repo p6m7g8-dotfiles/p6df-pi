@@ -1,0 +1,30 @@
+{
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "theme": "dark",
+  "defaultThinkingLevel": "high",
+  "hideThinkingBlock": true,
+  "quietStartup": "header",
+  "collapseChangelog": true,
+  "tuiMode": "fullscreen",
+  "fullscreenScrollbar": "always",
+  "editorPaddingX": 1,
+  "autocompleteMaxVisible": 10,
+  "steeringMode": "all",
+  "followUpMode": "all",
+  "defaultProjectTrust": "ask",
+  "selfUpdateCommand": [
+    "brew",
+    "upgrade",
+    "pi-coding-agent"
+  ],
+  "extensions": [
+    "-builtin:mcp"
+  ],
+  "markdown": {
+    "mermaid": "final"
+  },
+  "terminal": {
+    "showTerminalProgress": true
+  },
+  "lastChangelogVersion": "1.12.0"
+}
