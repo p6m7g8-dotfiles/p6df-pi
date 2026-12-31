@@ -28,19 +28,19 @@ p6df::modules::pi::aliases::init() {
 #
 # Function: p6df::modules::pi::home::symlinks()
 #
-#  Environment:	 HOME P6_DFZ_SRC_P6M7G8_DOTFILES_DIR
+#  Environment:	 HOME P6_DFZ_SRC_P6M7G8_DOTFILES_DIR PI_CODING_AGENT_DIR
 #>
 ######################################################################
 p6df::modules::pi::home::symlinks() {
 
   local src="$P6_DFZ_SRC_P6M7G8_DOTFILES_DIR/p6df-pi/share/agent"
-  local dst="$HOME/.pi/agent"
+  local dst="${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}"
 
   p6_dir_mk "$dst"
 
-  # p6_file_symlink is a bare ln -s: it never replaces an existing file, so
-  # link only the names that are missing; move a real file aside first.
-  # ~/.pi/agent itself stays a real dir: pi keeps auth.json and sessions/ there.
+  # p6_file_symlink is a bare ln -s, so only missing names are linked and an
+  # existing file is left alone; to adopt the repo copy, move that file aside.
+  # The agent dir itself stays real: pi keeps auth.json and sessions/ there.
   local f
   for f in settings.json keybindings.json; do
     if ! test -e "$dst/$f" && ! test -L "$dst/$f"; then
